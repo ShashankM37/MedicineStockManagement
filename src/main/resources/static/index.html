@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediStock | Pharmacy Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">✚</div>
+            <div>
+                <h2>MediStock</h2>
+                <span>PHARMACY SYSTEM</span>
+            </div>
+        </div>
+
+        <div class="nav-label">MENU</div>
+
+        <nav class="navigation">
+            <a href="#dashboard" class="nav-link active">
+                <span>▦</span> Dashboard
+            </a>
+            <a href="#inventory" class="nav-link">
+                <span>▤</span> Medicine Inventory
+            </a>
+            <a href="#addMedicine" class="nav-link">
+                <span>＋</span> Add Medicine
+            </a>
+            <a href="#updateStock" class="nav-link">
+                <span>↻</span> Update Stock
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-status">
+                <span class="status-dot"></span>
+                <div>
+                    <strong>System Online</strong>
+                    <small>Database connected</small>
+                </div>
+            </div>
+            <p class="sidebar-footer">MediStock v1.0</p>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">PHARMACY MANAGEMENT</p>
+                <h1>Dashboard Overview</h1>
+                <p class="subtitle">Monitor and manage your medicine inventory.</p>
+            </div>
+
+            <div class="topbar-right">
+                <div class="date-display" id="currentDate">Today</div>
+                <div class="profile-avatar">M</div>
+            </div>
+        </header>
+
+        <!-- Dashboard -->
+        <section id="dashboard">
+
+            <div class="welcome-panel glass">
+                <div>
+                    <span class="welcome-tag">INVENTORY CONTROL</span>
+                    <h2>Welcome to MediStock</h2>
+                    <p>Your pharmacy inventory, organized in one place.</p>
+                </div>
+                <div class="welcome-symbol">✚</div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <h2>Inventory Summary</h2>
+                    <p>Overview of your current stock</p>
+                </div>
+                <button class="btn btn-outline" id="refreshButton">
+                    ↻ Refresh Data
+                </button>
+            </div>
+
+            <div class="dashboard">
+
+                <div class="stat-card glass">
+                    <div class="stat-top">
+                        <span>Total Medicines</span>
+                        <div class="stat-icon blue">▤</div>
+                    </div>
+                    <p id="totalMedicines" class="stat-value">0</p>
+                    <small>Registered medicine items</small>
+                </div>
+
+                <div class="stat-card glass">
+                    <div class="stat-top">
+                        <span>Total Stock Units</span>
+                        <div class="stat-icon cyan">▥</div>
+                    </div>
+                    <p id="totalStock" class="stat-value">0</p>
+                    <small>Available units in inventory</small>
+                </div>
+
+                <div class="stat-card glass">
+                    <div class="stat-top">
+                        <span>Low Stock Items</span>
+                        <div class="stat-icon orange">⚠</div>
+                    </div>
+                    <p id="lowStock" class="stat-value">0</p>
+                    <small>Items below 10 units</small>
+                </div>
+
+                <div class="stat-card glass">
+                    <div class="stat-top">
+                        <span>Inventory Value</span>
+                        <div class="stat-icon green">₹</div>
+                    </div>
+                    <p id="inventoryValue" class="stat-value">₹0.00</p>
+                    <small>Estimated stock value</small>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Add Medicine -->
+        <section id="addMedicine" class="glass panel">
+            <div class="panel-heading">
+                <div>
+                    <span class="section-tag">NEW ENTRY</span>
+                    <h2>Add New Medicine</h2>
+                    <p>Enter the medicine details below.</p>
+                </div>
+                <div class="panel-icon">＋</div>
+            </div>
+
+            <form id="medicineForm">
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="medicineName">Medicine Name</label>
+                        <input type="text" id="medicineName"
+                               placeholder="e.g. Paracetamol"
+                               maxlength="100" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <input type="text" id="category"
+                               placeholder="e.g. Tablet"
+                               maxlength="50" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="quantity">Quantity</label>
+                        <input type="number" id="quantity"
+                               placeholder="Enter quantity"
+                               min="0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="price">Price (₹)</label>
+                        <input type="number" id="price"
+                               placeholder="Enter price"
+                               min="0" step="0.01" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expiryDate">Expiry Date</label>
+                        <input type="date" id="expiryDate" required>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="reset" class="btn btn-outline">Clear Form</button>
+                    <button type="submit" class="btn btn-primary">＋ Add Medicine</button>
+                </div>
+
+                <p id="formMessage" class="message"></p>
+            </form>
+        </section>
+
+        <!-- Search -->
+        <section class="glass panel">
+            <div class="panel-heading">
+                <div>
+                    <span class="section-tag">QUICK SEARCH</span>
+                    <h2>Find Medicine</h2>
+                    <p>Search using medicine ID or medicine name.</p>
+                </div>
+                <div class="panel-icon">⌕</div>
+            </div>
+
+            <div class="search-row">
+                <div class="search-input-wrap">
+                    <span>⌕</span>
+                    <input type="text" id="searchInput"
+                           placeholder="Search medicine by ID or name...">
+                </div>
+                <button type="button" id="searchButton" class="btn btn-primary">
+                    Search
+                </button>
+                <button type="button" id="showAllButton" class="btn btn-outline">
+                    Show All
+                </button>
+            </div>
+
+            <p id="searchMessage" class="message"></p>
+        </section>
+
+        <!-- Update Stock -->
+        <section id="updateStock" class="glass panel">
+            <div class="panel-heading">
+                <div>
+                    <span class="section-tag">STOCK CONTROL</span>
+                    <h2>Update Medicine Stock</h2>
+                    <p>Modify the available quantity of a medicine.</p>
+                </div>
+                <div class="panel-icon">↻</div>
+            </div>
+
+            <div class="form-grid update-grid">
+                <div class="form-group">
+                    <label for="updateId">Medicine ID</label>
+                    <input type="number" id="updateId"
+                           min="1" placeholder="Enter medicine ID">
+                </div>
+
+                <div class="form-group">
+                    <label for="updateQuantity">New Quantity</label>
+                    <input type="number" id="updateQuantity"
+                           min="0" placeholder="Enter new quantity">
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" id="updateButton" class="btn btn-primary">
+                    ↻ Update Stock
+                </button>
+            </div>
+
+            <p id="updateMessage" class="message"></p>
+        </section>
+
+        <!-- Inventory -->
+        <section id="inventory" class="glass panel">
+            <div class="panel-heading inventory-heading">
+                <div>
+                    <span class="section-tag">DATABASE RECORDS</span>
+                    <h2>Medicine Inventory</h2>
+                    <p>View and manage all registered medicines.</p>
+                </div>
+                <div class="record-count">
+                    <span class="status-dot"></span>
+                    Live Inventory
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Medicine Name</th>
+                            <th>Category</th>
+                            <th>Quantity</th>
+                            <th>Price (₹)</th>
+                            <th>Expiry Date</th>
+                            <th>Stock Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="medicineTable"></tbody>
+                </table>
+            </div>
+
+            <p id="message" class="message"></p>
+        </section>
+
+        <footer>
+            <span>© 2026 MediStock Pharmacy Management System</span>
+            <span>Developed using Java · JDBC · MySQL</span>
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
