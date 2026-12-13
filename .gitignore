@@ -1,7 +1,11 @@
-# Database certificates
+
+# Database certificates and generated truststores
 certs/
+!certs/
+certs/*
+!certs/isrgrootx1.pem
+
 *.p12
-*.pem
 *.crt
 
 # Environment secrets
@@ -15,4 +19,5 @@ target/
 *.class
 *.log
 
+# Maven generated files
 dependency-reduced-pom.xml
