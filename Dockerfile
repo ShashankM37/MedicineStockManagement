@@ -7,7 +7,8 @@ COPY target/MedicineStockManagement-1.0-SNAPSHOT.jar app.jar
 
 COPY certs/isrgrootx1.pem /app/certs/isrgrootx1.pem
 
-RUN keytool -importcert \
+RUN mkdir -p /app/certs && \
+    keytool -importcert \
     -alias tidb-ca \
     -file /app/certs/isrgrootx1.pem \
     -keystore /app/certs/tidb-truststore.p12 \
@@ -17,8 +18,4 @@ RUN keytool -importcert \
 
 EXPOSE 10000
 
-CMD ["java",
-     "-Djavax.net.ssl.trustStore=/app/certs/tidb-truststore.p12",
-     "-Djavax.net.ssl.trustStorePassword=changeit",
-     "-Djavax.net.ssl.trustStoreType=PKCS12",
-     "-jar", "app.jar"]
+CMD ["java", "-jar", "app.jar"]
