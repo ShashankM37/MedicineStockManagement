@@ -21,15 +21,20 @@ public class MedicineServer {
 
     private static final MedicineService service = new MedicineService();
 
-    private static final Path FRONTEND =
-            Path.of("src/main/resources/static")
-                    .toAbsolutePath().normalize();
+private static final Path FRONTEND = Files.exists(Path.of("static"))
+        ? Path.of("static").toAbsolutePath().normalize()
+        : Path.of("src/main/resources/static")
+                .toAbsolutePath().normalize();
 
     public static void startServer() throws IOException {
 
-        HttpServer server = HttpServer.create(
-                new InetSocketAddress(8080), 0
-        );
+        int port = Integer.parseInt(
+        System.getenv().getOrDefault("PORT", "8080")
+);
+
+HttpServer server = HttpServer.create(
+        new InetSocketAddress(port), 0
+);
 
         server.createContext(
                 "/api/medicines",
@@ -41,7 +46,7 @@ public class MedicineServer {
         server.setExecutor(null);
         server.start();
 
-        System.out.println("Medicine Server started!");
+        System.out.println("Medicine Server started on port: " + port);
         System.out.println("Open: http://localhost:8080");
     }
 

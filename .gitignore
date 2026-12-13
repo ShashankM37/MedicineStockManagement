@@ -1,6 +1,18 @@
-target/
-.vscode/
-*.class
+# Database certificates
+certs/
+*.p12
+*.pem
+*.crt
+
+# Environment secrets
 .env
 .env.*
 !.env.example
+
+# Build files
+target/
+.vscode/
+*.class
+*.log
+
+dependency-reduced-pom.xml
