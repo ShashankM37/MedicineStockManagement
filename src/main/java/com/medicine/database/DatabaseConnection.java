@@ -21,6 +21,9 @@ public class DatabaseConnection {
         String trustPassword =
             System.getenv("TIDB_TRUSTSTORE_PASSWORD");
 
+        String truststorePath =
+            System.getenv("TIDB_TRUSTSTORE_PATH");
+
         if (password == null || password.isBlank()) {
             throw new SQLException("TIDB_PASSWORD is not configured.");
         }
@@ -29,8 +32,16 @@ public class DatabaseConnection {
             throw new SQLException("TIDB_TRUSTSTORE_PASSWORD is not configured.");
         }
 
-        Path truststore = Path.of("certs", "tidb-truststore.p12")
-                              .toAbsolutePath().normalize();
+        if (truststorePath == null || truststorePath.isBlank()) {
+            throw new SQLException("TIDB_TRUSTSTORE_PATH is not configured.");
+        }
+
+        Path truststore = Path.of(truststorePath)
+                             .toAbsolutePath().normalize();
+
+        if (!java.nio.file.Files.exists(truststore)) {
+            throw new SQLException("TiDB truststore file not found: " + truststore);
+        }
 
         Properties props = new Properties();
         props.setProperty("user", USER);
