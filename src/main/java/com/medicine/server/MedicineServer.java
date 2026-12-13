@@ -1,4 +1,3 @@
-
 package com.medicine.server;
 
 import com.medicine.model.Medicine;
@@ -12,19 +11,15 @@ import java.io.*;
 import java.net.InetSocketAddress;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.*;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.*;
+import java.io.InputStream;
+import java.io.OutputStream;
 
 public class MedicineServer {
 
     private static final MedicineService service = new MedicineService();
-
-private static final Path FRONTEND = Files.exists(Path.of("static"))
-        ? Path.of("static").toAbsolutePath().normalize()
-        : Path.of("src/main/resources/static")
-                .toAbsolutePath().normalize();
 
     public static void startServer() throws IOException {
 
@@ -50,24 +45,36 @@ HttpServer server = HttpServer.create(
         System.out.println("Open: http://localhost:8080");
     }
 
-    // Serve frontend files
-    private static void handleFrontend(HttpExchange exchange)
-            throws IOException {
+    
+// Serve frontend files from JAR classpath
+private static void handleFrontend(HttpExchange exchange)
+        throws IOException {
 
-        String path = exchange.getRequestURI().getPath();
+    String path = exchange.getRequestURI().getPath();
 
-        if (path.equals("/")) {
-            path = "/index.html";
-        }
+    if (path.equals("/")) {
+        path = "/index.html";
+    }
 
-        Path file = FRONTEND.resolve(path.substring(1)).normalize();
+    // Prevent directory traversal
+    if (path.contains("..")) {
+        sendText(exchange, 400, "Invalid file path");
+        return;
+    }
 
-        if (!file.startsWith(FRONTEND) || !Files.isRegularFile(file)) {
+    String resourcePath = "/static" + path;
+
+    try (InputStream input = MedicineServer.class
+            .getResourceAsStream(resourcePath)) {
+
+        if (input == null) {
             sendText(exchange, 404, "File not found");
             return;
         }
 
-        String contentType = "text/plain; charset=UTF-8";
+        byte[] content = input.readAllBytes();
+
+        String contentType = "application/octet-stream";
 
         if (path.endsWith(".html")) {
             contentType = "text/html; charset=UTF-8";
@@ -77,11 +84,15 @@ HttpServer server = HttpServer.create(
             contentType = "application/javascript; charset=UTF-8";
         }
 
-        byte[] content = Files.readAllBytes(file);
-
         exchange.getResponseHeaders().set(
                 "Content-Type", contentType
         );
+
+        if ("HEAD".equalsIgnoreCase(exchange.getRequestMethod())) {
+            exchange.sendResponseHeaders(200, -1);
+            exchange.close();
+            return;
+        }
 
         exchange.sendResponseHeaders(200, content.length);
 
@@ -89,6 +100,9 @@ HttpServer server = HttpServer.create(
             out.write(content);
         }
     }
+}
+        
+
 
     // Handle medicine API requests
     private static void handleMedicines(HttpExchange exchange)
@@ -192,6 +206,7 @@ HttpServer server = HttpServer.create(
             sendText(exchange, 500, "Internal server error");
         }
     }
+    
 
     // Get all medicines
     private static void getMedicines(HttpExchange exchange)
